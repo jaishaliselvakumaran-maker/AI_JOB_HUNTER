@@ -1,0 +1,36 @@
+
+
+===================================================
+
+TAILORED RESUME
+
+===================================================
+
+
+Target Company :
+
+Stripe
+
+
+Target Role :
+
+AI Specialist, Treasury Finance Operations
+
+
+===================================================
+
+ORIGINAL RESUME
+
+===================================================
+
+
+
+
+===================================================
+
+JOB DESCRIPTION
+
+===================================================
+
+&lt;p&gt;Who we are&lt;/p&gt; &lt;h3&gt;About Stripe&lt;/h3&gt; &lt;p&gt;Stripe is a financial infrastructure platform for businesses. Millions of companies—from the world&#39;s largest enterprises to the most ambitious startups—use Stripe to accept payments, grow their revenue, and accelerate new business opportunities. Our mission is to increase the GDP of the internet, and we have a staggering amount of work ahead. That means you have an unprecedented opportunity to put the global economy within everyone&#39;s reach while doing the most important work of your career.&lt;/p&gt; &lt;h3&gt;About the team&lt;/h3&gt; &lt;p&gt;At its core, Stripe is a treasury company, and the Treasury Finance team is central to building the Global Payments and Treasury Network (GPTN). Treasury Finance Operations (TFin Ops) plays a critical role in the strategy, execution, and support of core functions of Treasury Finance, including cash management and forecasting, bank account management, investment execution and oversight, intercompany funding, and more.&lt;/p&gt; &lt;p&gt;We&#39;re at an exciting inflection point and are investing heavily in AI to fundamentally transform how we operate. This role sits at the intersection of Treasury Finance expertise and applied AI and will be instrumental in building and scaling the Treasury Finance AI strategy. You&#39;ll work within a globally connected team to build AI-powered agents and automation solutions that make our operational workflows faster, more accurate, and more scalable.&lt;/p&gt; &lt;h2&gt;What you&#39;ll do&lt;/h2&gt; &lt;p&gt;You&#39;ll work closely with Treasury Finance subject matter experts and the broader Finance AI ecosystem to build and operationalize AI agents and automation solutions that transform how Treasury Finance teams work. You&#39;ll move from understanding manual workflows to shipping effective solutions—and then enabling the team to maintain them independently.&lt;/p&gt; &lt;h3&gt;Responsibilities&lt;/h3&gt; &lt;ul&gt; &lt;li&gt;Build and operationalize AI agents for Treasury use cases such as cash forecasting, bank account management, alerting and reporting, and workflow automation, using internal agentic platforms and automation tools at Stripe&lt;/li&gt; &lt;li&gt;Deliver solutions end-to-end, from prototype to implementation and handoff&lt;/li&gt; &lt;li&gt;Automate manual and repetitive Treasury processes by identifying high-impact opportunities, designing scalable solutions, and iterating based on team feedback&lt;/li&gt; &lt;li&gt;Drive Treasury Finance AI strategy by maintaining a prioritized backlog of automation opportunities, tracking impact, and contributing to the team&#39;s long-term AI roadmap in partnership with Finance AI Solution Architecture and domain leads&lt;/li&gt; &lt;li&gt;Design and maintain knowledge layers and data pipelines that improve agent accuracy, including structured reference data, validation frameworks, and data quality controls&lt;/li&gt; &lt;li&gt;Independently scope automation opportunities, navigate platform constraints through creative problem-solving, and balance speed with quality to deliver impact quickly&lt;/li&gt; &lt;li&gt;Explore and prototype emerging AI applications to address evolving Treasury challenges&lt;/li&gt; &lt;/ul&gt; &lt;h2&gt;Who you are&lt;/h2&gt; &lt;p&gt;We&#39;re looking for someone who meets the minimum requirements to be considered for the role. If you meet these requirements, you are encouraged to apply. The preferred qualifications are a bonus, not a requirement.&lt;/p&gt; &lt;h3&gt;Minimum requirements&lt;/h3&gt; &lt;ul&gt; &lt;li&gt;Bachelor&#39;s degree in finance, mathematics, computer science, engineering, or a related field, with 3+ years of experience in software development, data science, or treasury and finance roles&lt;/li&gt; &lt;li&gt;Experience with emerging AI and LLM tools, conversational interfaces, prompt engineering, automation platforms or RPA, and LLM frameworks such as LangChain, L
+

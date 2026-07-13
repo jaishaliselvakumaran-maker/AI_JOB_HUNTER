@@ -1,0 +1,36 @@
+
+
+===================================================
+
+TAILORED RESUME
+
+===================================================
+
+
+Target Company :
+
+Stripe
+
+
+Target Role :
+
+Operations Insights, Tax
+
+
+===================================================
+
+ORIGINAL RESUME
+
+===================================================
+
+
+
+
+===================================================
+
+JOB DESCRIPTION
+
+===================================================
+
+&lt;h2&gt;&lt;strong&gt;Who we are&lt;/strong&gt;&lt;/h2&gt; &lt;h3&gt;&lt;strong&gt;About Stripe&lt;/strong&gt;&lt;/h3&gt; &lt;p&gt;Stripe is a financial infrastructure platform for businesses. Millions of companies—from the world’s largest enterprises to the most ambitious startups—use Stripe to accept payments, grow their revenue, and accelerate new business opportunities. Our mission is to increase the GDP of the internet, and we have a staggering amount of work ahead. That means you have an unprecedented opportunity to put the global economy within everyone’s reach while doing the most important work of your career.&lt;/p&gt; &lt;h3&gt;&lt;strong&gt;About the team&lt;/strong&gt;&lt;/h3&gt; &lt;p&gt;The Operations Performance &amp;amp; Enablement Team supports the TaxJar product and broader Tax Operations teams by using data to drive better decisions and continuous improvement. We make performance visible, decisions deliberate, and improvement repeatable—acting as a force multiplier by uncovering insights early, translating signals into action, and building systems that ensure one-time fixes become repeatable capabilities. Our work enables the tax operations organization to scale with stability and confidence.&lt;/p&gt; &lt;h2&gt;&lt;strong&gt;What you’ll do&lt;/strong&gt;&lt;/h2&gt; &lt;p&gt;We&#39;re looking for an Operations Insights analyst to help us understand and improve how our Tax operations scale and deliver. In this role, you&#39;ll investigate operational performance, analyze data to uncover meaningful patterns, and build reporting infrastructure that enables teams to make better decisions. You&#39;ll work at the intersection of data analysis, operations, and product insights—translating complex operational data into clear insights that drive action.&lt;/p&gt; &lt;p&gt;This role is ideal for someone who excels at digging into robust operational data, asking &quot;why&quot; repeatedly, and building systems that help others find answers independently.&lt;/p&gt; &lt;h3&gt;&lt;strong&gt;Responsibilities&lt;/strong&gt;&lt;/h3&gt; &lt;ul&gt; &lt;li&gt;Investigate operational performance: Conduct deep-dive analyses to uncover why metrics change, distinguish signal from noise, and identify root causes across filing operations, user operations, and risk workflows&lt;/li&gt; &lt;li&gt;Partner with operations teams: Work directly with operational teams to analyze workflows, understand user behavior, and translate findings into actionable recommendations&lt;/li&gt; &lt;li&gt;Improve measurement rigor: Refine metric definitions, ensure data reliability, and strengthen how we measure operational performance across the organization&lt;/li&gt; &lt;li&gt;Support experiments and improvements: Apply statistical analysis to evaluate the impact of operational changes and experiments&lt;/li&gt; &lt;li&gt;Enable operational observability: Create systems, dashboards, and self-serve reporting tools that allow operational teams to explore and interpret performance data on their own and reduce recurring data requests&lt;/li&gt; &lt;li&gt;Communicate insights to leadership: Prepare clear, compelling operational insights for leadership reviews and strategic planning discussions&lt;/li&gt; &lt;/ul&gt; &lt;h2&gt;&lt;strong&gt;Who you are&lt;/strong&gt;&lt;/h2&gt; &lt;p&gt;We’re looking for someone who meets the minimum requirements to be considered for the role. If you meet these requirements, you are encouraged to apply. The preferred qualifications are a bonus, not a requirement.&lt;/p&gt; &lt;ul&gt; &lt;li&gt;&lt;strong&gt;Curious investigator&lt;/strong&gt;: You naturally ask &quot;why&quot; and don&#39;t stop until you understand what&#39;s really happening&lt;/li&gt; &lt;li&gt;&lt;strong&gt;Systems thinker&lt;/strong&gt;: You see how operational pieces connect and look for leverage points for improvement&lt;/li&gt; &lt;li&gt;&lt;strong&gt;Builder mindset&lt;/strong&gt;: You don&#39;t just answer questions — you build infrastructure so 
+

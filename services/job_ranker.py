@@ -1,7 +1,7 @@
 """
 services/job_ranker.py
 
-AI based job matching system
+Advanced AI Job Ranking
 """
 
 from profile import PROFILE
@@ -9,146 +9,150 @@ from profile import PROFILE
 
 class JobRanker:
 
-
     def __init__(self):
 
         self.skills = [
-
             skill.lower()
-
             for skill in PROFILE["skills"]
-
         ]
 
         self.roles = [
-
             role.lower()
-
             for role in PROFILE["roles"]
+        ]
+
+        self.priority_companies = [
+
+            "google",
+            "amazon",
+            "microsoft",
+            "meta",
+            "apple",
+            "uber",
+            "openai",
+            "atlassian",
+            "stripe",
+            "canva",
+            "tesla",
+            "nvidia",
+            "flipkart",
+            "swiggy",
+            "zomato"
 
         ]
 
-
-
     def calculate_score(self, job):
-
 
         title = job.get(
             "title",
             ""
         ).lower()
 
-
         description = job.get(
             "description",
             ""
         ).lower()
 
+        company = job.get(
+            "company",
+            ""
+        ).lower()
 
-
-        combined_text = (
-            title
-            +
-            " "
-            +
-            description
-        )
-
+        combined = title + " " + description
 
         score = 0
 
         matched = []
 
-
-
-        # Skill matching
+        # -------------------
+        # Skills
+        # -------------------
 
         for skill in self.skills:
 
-
-            if skill in combined_text:
+            if skill in combined:
 
                 score += 6
 
-                matched.append(
-                    skill.title()
-                )
+                matched.append(skill.title())
 
-
-
-        # Role matching
+        # -------------------
+        # Roles
+        # -------------------
 
         for role in self.roles:
 
-
-            if role in combined_text:
+            if role in combined:
 
                 score += 8
 
-                matched.append(
-                    role.title()
-                )
+                matched.append(role.title())
 
+        # -------------------
+        # Preferred companies
+        # -------------------
 
+        if company in self.priority_companies:
 
-        # Early career friendly boost
+            score += 12
 
-        if any(
+        # -------------------
+        # Early Career
+        # -------------------
 
-            word in title
+        early_roles = [
 
-            for word in [
+            "associate",
+            "specialist",
+            "coordinator",
+            "manager",
+            "analyst",
+            "program",
+            "operations",
+            "account"
 
-                "associate",
+        ]
 
-                "coordinator",
+        if any(word in title for word in early_roles):
 
-                "specialist",
+            score += 8
 
-                "manager"
+        # -------------------
+        # Resume Score
+        # -------------------
 
-            ]
+        resume_score = job.get(
+            "resume_score",
+            0
+        )
 
-        ):
+        score += int(resume_score * 0.35)
 
-            score += 5
-
-
-
-        if score > 100:
-
-            score = 100
-
-
+        score = min(score, 100)
 
         job["match_score"] = score
-
 
         job["match_reason"] = (
 
             ", ".join(
-                list(
-                    set(matched)
+                sorted(
+                    list(
+                        set(matched)
+                    )
                 )
             )
 
             if matched
 
-            else "General match"
+            else "General Match"
 
         )
 
-
         return job
-
-
-
 
     def rank_jobs(self, jobs):
 
-
         ranked = []
-
 
         for job in jobs:
 
@@ -160,19 +164,26 @@ class JobRanker:
 
             )
 
-
         ranked.sort(
 
             key=lambda x:
 
-            x.get(
-                "match_score",
-                0
+            (
+
+                x.get(
+                    "match_score",
+                    0
+                ),
+
+                x.get(
+                    "resume_score",
+                    0
+                )
+
             ),
 
             reverse=True
 
         )
-
 
         return ranked

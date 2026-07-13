@@ -1,9 +1,14 @@
 from connectors.search_engine import SearchEngine
 from connectors.greenhouse import GreenhouseConnector
 from connectors.lever import LeverConnector
+from connectors.workday import WorkdayConnector
 
+from services.company_service import CompanyService
+from services.resume_matcher import ResumeMatcher
 from services.search_service import SearchService
 from services.job_ranker import JobRanker
+
+from ai.resume_tailor import ResumeTailor
 
 from database.database import Database
 from reports.excel import ExcelReport
@@ -23,20 +28,21 @@ def main():
     print("=" * 70)
 
     # --------------------------------------------------
-    # Search
+    # SEARCH JOBS
     # --------------------------------------------------
 
     engine = SearchEngine()
 
     engine.register(GreenhouseConnector())
     engine.register(LeverConnector())
+    engine.register(WorkdayConnector())
 
     print("\nSearching jobs...\n")
 
     jobs = engine.search()
 
     # --------------------------------------------------
-    # Filter
+    # FILTER + RANK
     # --------------------------------------------------
 
     service = SearchService()
@@ -47,10 +53,18 @@ def main():
 
     relevant_jobs = ranker.rank_jobs(relevant_jobs)
 
-    print(f"Relevant Jobs : {len(relevant_jobs)}")
+    company = CompanyService()
+
+    relevant_jobs = company.enrich(relevant_jobs)
+
+    matcher = ResumeMatcher()
+
+    relevant_jobs = matcher.match(relevant_jobs)
+
+    print(f"\nRelevant Jobs : {len(relevant_jobs)}")
 
     # --------------------------------------------------
-    # Database
+    # DATABASE
     # --------------------------------------------------
 
     db = Database()
@@ -69,14 +83,34 @@ def main():
 
             job["apply_link"],
 
-            job["source"]
+            job["source"],
+
+            job.get("score", 0)
 
         )
 
     db.close()
 
     # --------------------------------------------------
-    # Resume + Cover Letter
+    # GENERATE TAILORED RESUMES
+    # --------------------------------------------------
+
+    print("\nGenerating Tailored Resumes...\n")
+
+    tailor = ResumeTailor()
+
+    for job in relevant_jobs[:5]:
+
+        try:
+
+            tailor.generate(job)
+
+        except Exception as e:
+
+            print(e)
+
+    # --------------------------------------------------
+    # APPLICATION FILES
     # --------------------------------------------------
 
     application_engine = ApplicationEngine()
@@ -87,13 +121,13 @@ def main():
 
     follow = today + timedelta(days=7)
 
-    print("\nGenerating application files...\n")
+    print("\nGenerating Resume + Cover Letter...\n")
 
     for job in relevant_jobs[:20]:
 
         try:
 
-            result = application_engine.process_job(job)
+            application_engine.process_job(job)
 
             tracker.add_application(
 
@@ -116,10 +150,10 @@ def main():
     tracker.close()
 
     # --------------------------------------------------
-    # Excel
+    # EXCEL REPORT
     # --------------------------------------------------
 
-    print("\nGenerating Excel...\n")
+    print("\nGenerating Excel Report...\n")
 
     report = ExcelReport()
 
@@ -128,7 +162,7 @@ def main():
     file_path = config.OUTPUT_DIR / "AI_Job_Report.xlsx"
 
     # --------------------------------------------------
-    # Email
+    # EMAIL REPORT
     # --------------------------------------------------
 
     print("\nSending Email...\n")

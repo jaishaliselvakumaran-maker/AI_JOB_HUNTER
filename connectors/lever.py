@@ -5,7 +5,7 @@ Lever Job Connector
 """
 
 import requests
-
+from connectors.base_connector import BaseConnector
 
 class LeverConnector:
 

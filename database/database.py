@@ -31,6 +31,10 @@ class Database:
 
             source TEXT,
 
+            score INTEGER DEFAULT 0,
+
+            status TEXT DEFAULT 'New',
+
             date_added TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 
         )
@@ -38,50 +42,171 @@ class Database:
 
         self.connection.commit()
 
-    def insert_job(
-            self,
-            company,
-            title,
-            location,
-            experience,
-            apply_link,
-            source):
+        self.upgrade_database()
+
+    def upgrade_database(self):
+
+        self.cursor.execute("PRAGMA table_info(jobs)")
+
+        columns = [
+            column[1]
+            for column in self.cursor.fetchall()
+        ]
+
+        if "score" not in columns:
+
+            self.cursor.execute(
+                "ALTER TABLE jobs ADD COLUMN score INTEGER DEFAULT 0"
+            )
+
+        if "status" not in columns:
+
+            self.cursor.execute(
+                "ALTER TABLE jobs ADD COLUMN status TEXT DEFAULT 'New'"
+            )
+
+        self.connection.commit()
+
+    def job_exists(
+        self,
+        company,
+        title,
+        location
+    ):
 
         self.cursor.execute("""
 
-        INSERT OR IGNORE INTO jobs(
+        SELECT id
 
-        company,
-        title,
-        location,
-        experience,
-        apply_link,
-        source
+        FROM jobs
 
-        )
+        WHERE
 
-        VALUES(?,?,?,?,?,?)
+        company=?
+        AND title=?
+        AND location=?
 
         """,
 
         (
 
+            company,
+            title,
+            location
+
+        ))
+
+        return self.cursor.fetchone() is not None
+
+    def insert_job(
+
+        self,
+
         company,
+
         title,
+
         location,
+
         experience,
+
         apply_link,
-        source
+
+        source,
+
+        score=0
+
+    ):
+
+        if self.job_exists(
+
+            company,
+
+            title,
+
+            location
+
+        ):
+
+            return False
+
+        self.cursor.execute("""
+
+        INSERT OR IGNORE INTO jobs(
+
+            company,
+
+            title,
+
+            location,
+
+            experience,
+
+            apply_link,
+
+            source,
+
+            score
+
+        )
+
+        VALUES(?,?,?,?,?,?,?)
+
+        """,
+
+        (
+
+            company,
+
+            title,
+
+            location,
+
+            experience,
+
+            apply_link,
+
+            source,
+
+            score
 
         ))
 
         self.connection.commit()
 
+        return True
+
     def total_jobs(self):
 
-        self.cursor.execute("SELECT COUNT(*) FROM jobs")
+        self.cursor.execute(
+
+            "SELECT COUNT(*) FROM jobs"
+
+        )
 
         return self.cursor.fetchone()[0]
+
+    def get_all_jobs(self):
+
+        self.cursor.execute("""
+
+        SELECT
+
+        company,
+        title,
+        location,
+        experience,
+        source,
+        score,
+        status
+
+        FROM jobs
+
+        ORDER BY score DESC
+
+        """)
+
+        return self.cursor.fetchall()
 
     def close(self):
 
