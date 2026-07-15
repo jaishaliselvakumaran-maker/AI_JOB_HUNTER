@@ -1,94 +1,247 @@
 """
 modules/cover_letter.py
 
-Generates a customized cover letter
+Gemini AI Cover Letter Generator
 """
 
+import re
 import config
-from pathlib import Path
+
+from ai.gemini_service import GeminiService
 
 
 class CoverLetterGenerator:
 
+    def __init__(self):
+
+        self.ai = GeminiService()
+
+    def clean(self, text):
+
+        if text is None:
+            return ""
+
+        text = re.sub(
+            r"<[^>]+>",
+            " ",
+            text
+        )
+
+        text = re.sub(
+            r"\s+",
+            " ",
+            text
+        )
+
+        return text
+
     def generate(self, job):
 
+        with open(
+
+            "resume/master_resume.txt",
+
+            "r",
+
+            encoding="utf-8"
+
+        ) as f:
+
+            resume = f.read()
+
         company = job.get(
+
             "company",
+
             "Company"
+
         )
 
         role = job.get(
+
             "title",
+
             "Role"
+
         )
 
-        location = job.get(
-            "location",
-            ""
+        description = self.clean(
+
+            job.get(
+
+                "description",
+
+                ""
+
+            )
+
         )
 
         match_score = job.get(
+
             "match_score",
+
             0
+
         )
 
         ats_score = job.get(
+
             "resume_score",
+
             0
+
         )
 
-        letter = f"""
-Dear Hiring Manager,
+        prompt = f"""
+You are a professional HR recruiter and career coach.
 
-I am excited to apply for the position of {role} at {company}.
+Write a one-page professional cover letter.
 
-I recently completed my MBA in Business Analytics and currently work as a Key Account Manager at Seven Fincorp, where I manage key client relationships, EV deployment operations, stakeholder coordination, and business growth initiatives.
+Rules:
 
-My experience includes:
+- Use ONLY the information available in the resume.
+- Never invent fake experience.
+- Never invent fake companies.
+- Never invent fake projects.
+- Mention why the candidate is suitable.
+- Mention transferable skills.
+- Keep it ATS friendly.
+- Make it professional and natural.
 
-• Key Account Management
-• Operations Management
-• Stakeholder Management
-• Fleet & EV Operations
-• Business Analytics
-• Excel, SQL, Python and Power BI
+Candidate Resume
 
-Your opportunity closely matches my experience and career goals.
+{resume}
 
-AI Match Score : {match_score}%
+--------------------------------------------
 
-ATS Resume Score : {ats_score}%
+Company
 
-I am confident that my analytical thinking, communication skills, and operational experience will allow me to contribute effectively to your organization.
+{company}
 
-Thank you for your time and consideration.
+--------------------------------------------
 
-Sincerely,
+Role
 
-Jaishali Selvakumaran
-Email: jaishaliselvakumaran@gmail.com
+{role}
+
+--------------------------------------------
+
+ATS Resume Score
+
+{ats_score}%
+
+--------------------------------------------
+
+Job Match Score
+
+{match_score}%
+
+--------------------------------------------
+
+Job Description
+
+{description[:6000]}
+
+Return ONLY the final cover letter.
 """
 
-        output_folder = config.OUTPUT_DIR / "cover_letters"
+        letter = self.ai.generate(
 
-        output_folder.mkdir(
-            parents=True,
-            exist_ok=True
+            prompt
+
         )
 
-        safe_company = company.replace("/", "-").replace("\\", "-")
-        safe_role = role.replace("/", "-").replace("\\", "-")
+        folder = (
 
-        filename = f"{safe_company}_{safe_role}.txt"
+            config.OUTPUT_DIR
 
-        file_path = output_folder / filename
+            /
+
+            "cover_letters"
+
+        )
+
+        folder.mkdir(
+
+            parents=True,
+
+            exist_ok=True
+
+        )
+
+        safe_company = (
+
+            company
+
+            .replace("/", "-")
+
+            .replace("\\", "-")
+
+            .replace(" ", "_")
+
+        )
+
+        safe_role = (
+
+            role
+
+            .replace("/", "-")
+
+            .replace("\\", "-")
+
+            .replace(" ", "_")
+
+        )
+
+        filename = (
+
+            safe_company
+
+            +
+
+            "_"
+
+            +
+
+            safe_role
+
+            +
+
+            ".txt"
+
+        )
+
+        file_path = (
+
+            folder
+
+            /
+
+            filename
+
+        )
 
         with open(
+
             file_path,
+
             "w",
+
             encoding="utf-8"
+
         ) as f:
 
-            f.write(letter)
+            f.write(
+
+                letter
+
+            )
+
+        print(
+
+            f"✓ AI Cover Letter Created : {filename}"
+
+        )
 
         return file_path

@@ -5,12 +5,15 @@ Google Gemini AI Service
 """
 
 import os
+from pathlib import Path
 
-import google.generativeai as genai
 from dotenv import load_dotenv
+from google import genai
 
 
-load_dotenv()
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+
+load_dotenv(PROJECT_ROOT / ".env")
 
 
 class GeminiService:
@@ -25,28 +28,26 @@ class GeminiService:
                 "GEMINI_API_KEY not found in .env"
             )
 
-        genai.configure(
+        self.client = genai.Client(
             api_key=api_key
         )
 
-        self.model = genai.GenerativeModel(
-            "gemini-2.5-flash"
-        )
+        self.model = "gemini-3.5-flash"
 
     def generate(self, prompt):
 
         try:
 
-            response = self.model.generate_content(
-                prompt
+            response = self.client.models.generate_content(
+
+                model=self.model,
+
+                contents=prompt
+
             )
 
-            if response.text:
-
-                return response.text
-
-            return "No response generated."
+            return response.text
 
         except Exception as e:
 
-            return f"Gemini Error : {e}"
+            return f"Gemini Error: {e}"
